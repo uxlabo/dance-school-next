@@ -101,7 +101,7 @@ export default function Home() {
         className={cx(
           "sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60]",
           "rounded-xl px-4 py-2 text-sm font-semibold",
-          "bg-white text-black shadow-lg"
+          "bg-white/15 text-white border border-white/20 shadow-lg backdrop-blur-md"
         )}
         href="#top"
       >
@@ -141,7 +141,7 @@ export default function Home() {
               type="button"
               className={cx(
                 "md:hidden inline-flex items-center gap-2 rounded-xl px-3 py-2",
-                "border border-slate-900/10 bg-white/60 hover:bg-white/80 transition-colors"
+                "border border-white/15 bg-white/10 hover:bg-white/15 transition-colors"
               )}
               aria-expanded={menuOpen}
               aria-controls="site-nav"
@@ -154,9 +154,9 @@ export default function Home() {
                   menuOpen ? "[&>i]:translate-y-0 [&>i:nth-child(1)]:rotate-45 [&>i:nth-child(2)]:opacity-0 [&>i:nth-child(3)]:-rotate-45" : ""
                 )}
               >
-                <i className="absolute left-0 top-0 block h-0.5 w-full rounded bg-slate-900/90 transition-all" />
-                <i className="absolute left-0 top-1.5 block h-0.5 w-full rounded bg-slate-900/90 transition-all" />
-                <i className="absolute left-0 top-3 block h-0.5 w-full rounded bg-slate-900/90 transition-all" />
+                <i className="absolute left-0 top-0 block h-0.5 w-full rounded bg-white transition-all" />
+                <i className="absolute left-0 top-1.5 block h-0.5 w-full rounded bg-white transition-all" />
+                <i className="absolute left-0 top-3 block h-0.5 w-full rounded bg-white transition-all" />
               </span>
               <span className="text-sm font-semibold">メニュー</span>
             </button>
@@ -166,7 +166,7 @@ export default function Home() {
               className={cx(
                 "hidden md:flex items-center gap-2 text-sm",
                 "[&>a]:rounded-xl [&>a]:px-3 [&>a]:py-2 [&>a]:text-muted",
-                "[&>a:hover]:text-slate-950 [&>a:hover]:bg-white/70 [&>a]:transition-colors"
+                "[&>a:hover]:text-white [&>a:hover]:bg-white/10 [&>a]:transition-colors"
               )}
             >
               <a href="#features">特徴</a>
@@ -176,7 +176,7 @@ export default function Home() {
               <a
                 href="#contact"
                 className={cx(
-                  "ml-1 text-slate-950 bg-white/70 border border-slate-900/10 hover:bg-white/85",
+                  "ml-1 text-white bg-white/12 border border-white/15 hover:bg-white/16",
                   "btn-shine"
                 )}
               >
@@ -197,28 +197,28 @@ export default function Home() {
               <div className="rounded-2xl glass-strong neon-shadow p-3">
                 <div className="grid gap-2 text-sm">
                   <a
-                      className="rounded-xl px-4 py-3 bg-white/70 hover:bg-white/85 transition-colors border border-slate-900/10"
+                    className="rounded-xl px-4 py-3 bg-white/10 hover:bg-white/15 transition-colors border border-white/15"
                     href="#features"
                     onClick={onNavClick}
                   >
                     特徴
                   </a>
                   <a
-                      className="rounded-xl px-4 py-3 bg-white/70 hover:bg-white/85 transition-colors border border-slate-900/10"
+                    className="rounded-xl px-4 py-3 bg-white/10 hover:bg-white/15 transition-colors border border-white/15"
                     href="#classes"
                     onClick={onNavClick}
                   >
                     クラス紹介
                   </a>
                   <a
-                      className="rounded-xl px-4 py-3 bg-white/70 hover:bg-white/85 transition-colors border border-slate-900/10"
+                    className="rounded-xl px-4 py-3 bg-white/10 hover:bg-white/15 transition-colors border border-white/15"
                     href="#pricing"
                     onClick={onNavClick}
                   >
                     料金
                   </a>
                   <a
-                      className="rounded-xl px-4 py-3 bg-white/70 hover:bg-white/85 transition-colors border border-slate-900/10"
+                    className="rounded-xl px-4 py-3 bg-white/10 hover:bg-white/15 transition-colors border border-white/15"
                     href="#instructors"
                     onClick={onNavClick}
                   >
@@ -246,16 +246,32 @@ export default function Home() {
         <section aria-label="トップ" className="relative overflow-hidden">
           <div
             aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-center bg-cover"
+            style={{
+              backgroundImage:
+                "url(https://images.unsplash.com/photo-1589383544287-a670dcc9d242?auto=format&fit=crop&w=2200&q=80)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(7,11,26,0.55),rgba(7,11,26,0.28),rgba(246,251,255,0.20))]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-[radial-gradient(900px_620px_at_18%_10%,rgba(255,79,216,0.18),transparent_60%),radial-gradient(900px_620px_at_82%_14%,rgba(26,168,255,0.18),transparent_58%),radial-gradient(900px_700px_at_60%_90%,rgba(79,124,255,0.14),transparent_62%)]"
+          />
+          <div
+            aria-hidden="true"
             className={cx(
               "pointer-events-none absolute -top-32 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full blur-3xl opacity-50",
-              "bg-[radial-gradient(circle_at_30%_30%,rgba(255,59,212,0.55),transparent_60%),radial-gradient(circle_at_70%_40%,rgba(35,213,255,0.5),transparent_58%),radial-gradient(circle_at_40%_70%,rgba(134,255,42,0.22),transparent_60%)]"
+              "bg-[radial-gradient(circle_at_30%_30%,rgba(255,79,216,0.34),transparent_60%),radial-gradient(circle_at_70%_40%,rgba(26,168,255,0.30),transparent_58%),radial-gradient(circle_at_40%_70%,rgba(79,124,255,0.22),transparent_60%)]"
             )}
           />
 
           <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
             <div className="grid items-center gap-10 lg:grid-cols-2">
               <div>
-                <p className="inline-flex items-center gap-2 rounded-full border border-slate-900/10 bg-white/70 px-4 py-2 text-xs font-semibold tracking-wide">
+                <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold tracking-wide">
                   キッズ中心
                   <span className="h-1.5 w-1.5 rounded-full bg-white/60" aria-hidden="true" />
                   親御さんも安心
@@ -289,7 +305,7 @@ export default function Home() {
                   <a
                     className={cx(
                       "inline-flex items-center justify-center rounded-2xl px-6 py-4 text-sm font-semibold",
-                      "border border-slate-900/10 bg-white/70 hover:bg-white/85 transition-colors"
+                      "border border-white/15 bg-white/10 hover:bg-white/15 transition-colors"
                     )}
                     href="#classes"
                     onClick={onNavClick}
@@ -302,7 +318,7 @@ export default function Home() {
                   {["保護者見学OK", "少人数で丁寧", "初心者ステップから"].map((t) => (
                     <li
                       key={t}
-                      className="rounded-full border border-slate-900/10 bg-white/70 px-4 py-2 text-muted"
+                      className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-muted"
                     >
                       {t}
                     </li>
@@ -314,8 +330,8 @@ export default function Home() {
                 <div className="relative overflow-hidden rounded-3xl glass-strong neon-shadow">
                   <img
                     className="h-[380px] w-full object-cover sm:h-[460px]"
-                    alt="明るいスタジオでキッズがダンス練習しているイメージ写真"
-                    src="https://images.unsplash.com/photo-1520975916090-3105956dac38?auto=format&fit=crop&w=1400&q=80"
+                    alt="子供がダンスを楽しく練習しているイメージ写真"
+                    src="https://images.unsplash.com/photo-1528567656495-d439e32f6be1?auto=format&fit=crop&w=1400&q=80"
                     loading="eager"
                     decoding="async"
                     referrerPolicy="no-referrer"
@@ -330,11 +346,11 @@ export default function Home() {
                   aria-hidden="true"
                   className={cx(
                     "absolute -left-3 top-6 rounded-2xl px-4 py-3",
-                    "bg-white/75 backdrop-blur-md border border-slate-900/10",
-                    "shadow-[0_16px_60px_rgba(11,16,32,0.16)]"
+                    "bg-white/12 backdrop-blur-md border border-white/15",
+                    "shadow-[0_16px_60px_rgba(0,0,0,0.45)]"
                   )}
                 >
-                  <div className="font-[family-name:var(--font-display)] text-xs font-bold tracking-[0.24em] text-slate-700">
+                  <div className="font-[family-name:var(--font-display)] text-xs font-bold tracking-[0.24em] text-white/80">
                     FREE
                   </div>
                   <div className="font-[family-name:var(--font-display)] text-xl font-extrabold tracking-wide">
@@ -359,7 +375,7 @@ export default function Home() {
                     <a
                       className={cx(
                         "shrink-0 rounded-xl px-4 py-2 text-sm font-semibold",
-                        "bg-white/70 hover:bg-white/85 border border-slate-900/10 transition-colors"
+                        "bg-white/12 hover:bg-white/16 border border-white/15 transition-colors"
                       )}
                       href="#contact"
                       onClick={onNavClick}
@@ -400,7 +416,7 @@ export default function Home() {
               },
             ].map((c) => (
                 <article key={c.n} className="rounded-3xl p-6 glass-strong neon-shadow">
-                  <div className="text-sm font-[family-name:var(--font-display)] font-bold tracking-[0.28em] text-slate-700">
+                  <div className="text-sm font-[family-name:var(--font-display)] font-bold tracking-[0.28em] text-white/70">
                   {c.n}
                 </div>
                 <h3 className="mt-4 text-lg font-bold">{c.title}</h3>
@@ -412,7 +428,7 @@ export default function Home() {
           <div className="mt-10 rounded-3xl p-6 sm:p-8 glass neon-shadow">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-sm font-bold text-slate-950">保護者さまへ</p>
+                <p className="text-sm font-bold text-white/90">保護者さまへ</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
                   スタジオは明るく清潔に。入退室の見守り・連絡体制・体調配慮を徹底しています（見学OK）。
                 </p>
@@ -420,7 +436,7 @@ export default function Home() {
               <a
                 className={cx(
                   "inline-flex items-center justify-center rounded-2xl px-5 py-3 text-sm font-semibold",
-                    "border border-slate-900/10 bg-white/60 hover:bg-white/80 transition-colors"
+                    "border border-white/15 bg-white/10 hover:bg-white/15 transition-colors"
                 )}
                 href="#contact"
                 onClick={onNavClick}
@@ -464,6 +480,19 @@ export default function Home() {
               },
             ].map((c) => (
               <article key={c.title} className="rounded-3xl p-6 glass-strong neon-shadow">
+                <div className="relative overflow-hidden rounded-2xl">
+                  <div
+                    aria-hidden="true"
+                    className="aspect-video w-full bg-[linear-gradient(135deg,rgba(26,168,255,0.22),rgba(255,79,216,0.18),rgba(79,124,255,0.16))]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_420px_at_20%_20%,rgba(255,255,255,0.25),transparent_55%),radial-gradient(900px_420px_at_80%_30%,rgba(255,255,255,0.18),transparent_55%)]"
+                  />
+                  <div className="absolute bottom-2 right-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-white border border-white/20 backdrop-blur-md">
+                    画像 / 動画（後で差し替え）
+                  </div>
+                </div>
                 <div className="flex flex-wrap gap-2">
                   {c.tags.map((t, idx) => (
                     <span
@@ -471,8 +500,8 @@ export default function Home() {
                       className={cx(
                         "rounded-full px-3 py-1 text-xs font-semibold",
                         idx === 0
-                          ? "text-black"
-                          : "text-slate-700 border border-slate-900/10 bg-white/60"
+                          ? "text-white"
+                          : "text-white/85 border border-white/15 bg-white/10"
                       )}
                       style={idx === 0 ? { background: c.accent } : undefined}
                     >
@@ -482,10 +511,10 @@ export default function Home() {
                 </div>
                 <h3 className="mt-4 text-lg font-bold">{c.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{c.text}</p>
-                <ul className="mt-5 space-y-2 text-sm text-slate-700">
+                <ul className="mt-5 space-y-2 text-sm text-white/85">
                   {c.items.map((it) => (
                     <li key={it} className="flex gap-2">
-                      <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-slate-900/30" aria-hidden="true" />
+                      <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-white/50" aria-hidden="true" />
                       <span>{it}</span>
                     </li>
                   ))}
@@ -547,15 +576,15 @@ export default function Home() {
                 )}
               >
                 {p.featured ? (
-                  <div className="absolute -top-3 left-5 rounded-full bg-[var(--cyan)] px-3 py-1 text-xs font-bold text-black">
+                  <div className="absolute -top-3 left-5 rounded-full bg-[var(--cyan)] px-3 py-1 text-xs font-bold text-white">
                     おすすめ
                   </div>
                 ) : null}
-                <p className="text-sm font-bold text-slate-950">{p.title}</p>
+                <p className="text-sm font-bold text-white/90">{p.title}</p>
                 <p className="mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight">
-                  <span className="text-xl font-bold text-slate-700">¥</span>
+                  <span className="text-xl font-bold text-white/70">¥</span>
                   {p.amount}
-                  <span className="ml-2 text-sm font-semibold text-slate-600">{p.per}</span>
+                  <span className="ml-2 text-sm font-semibold text-white/60">{p.per}</span>
                 </p>
                 <ul className="mt-5 space-y-2 text-sm text-muted">
                   {p.list.map((it) => (
@@ -570,7 +599,7 @@ export default function Home() {
                     "mt-6 inline-flex w-full items-center justify-center rounded-2xl px-5 py-3 text-sm font-bold",
                     p.variant === "primary"
                       ? "bg-gradient-to-r from-[var(--pink)] via-[var(--cyan)] to-[var(--blue)] text-white"
-                      : "bg-white/70 hover:bg-white/85 border border-slate-900/10 transition-colors text-slate-950"
+                      : "bg-white/12 hover:bg-white/16 border border-white/15 transition-colors text-white"
                   )}
                   href="#contact"
                   onClick={onNavClick}
@@ -589,7 +618,7 @@ export default function Home() {
           >
             <div className="overflow-x-auto">
               <table className="w-full min-w-[560px] text-left text-sm">
-                <thead className="text-slate-950">
+                <thead className="text-white/90">
                   <tr className="[&>th]:py-3 [&>th]:px-3">
                     <th>項目</th>
                     <th>金額</th>
@@ -605,9 +634,9 @@ export default function Home() {
                   ].map((row) => (
                     <tr
                       key={row[0]}
-                      className="border-t border-slate-900/10 [&>td]:py-3 [&>td]:px-3"
+                      className="border-t border-white/12 [&>td]:py-3 [&>td]:px-3"
                     >
-                      <td className="text-slate-900">{row[0]}</td>
+                      <td className="text-white/85">{row[0]}</td>
                       <td>{row[1]}</td>
                       <td>{row[2]}</td>
                     </tr>
@@ -660,7 +689,7 @@ export default function Home() {
               <article key={p.name} className="rounded-3xl p-6 glass-strong neon-shadow">
                 <div
                   aria-hidden="true"
-                  className="grid h-12 w-12 place-items-center rounded-2xl text-lg font-[family-name:var(--font-display)] font-extrabold text-black"
+                  className="grid h-12 w-12 place-items-center rounded-2xl text-lg font-[family-name:var(--font-display)] font-extrabold text-white"
                   style={{ background: p.accent }}
                 >
                   {p.initial}
@@ -668,10 +697,10 @@ export default function Home() {
                 <h3 className="mt-4 text-lg font-bold">{p.name}</h3>
                 <p className="mt-1 text-sm text-muted">{p.role}</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{p.text}</p>
-                <ul className="mt-5 space-y-2 text-sm text-slate-700">
+                <ul className="mt-5 space-y-2 text-sm text-white/85">
                   {p.items.map((it) => (
                     <li key={it} className="flex gap-2">
-                      <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-slate-900/30" aria-hidden="true" />
+                      <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-white/50" aria-hidden="true" />
                       <span>{it}</span>
                     </li>
                   ))}
@@ -705,8 +734,8 @@ export default function Home() {
                     placeholder="例）山田 花子"
                     className={cx(
                       "w-full rounded-2xl px-4 py-3 text-sm",
-                      "bg-white/75 border border-slate-900/10 focus:border-slate-900/20",
-                      "placeholder:text-slate-400"
+                      "bg-white/10 border border-white/15 focus:border-white/25 text-white",
+                      "placeholder:text-white/45"
                     )}
                   />
                 </div>
@@ -724,8 +753,8 @@ export default function Home() {
                     placeholder="例）example@email.com"
                     className={cx(
                       "w-full rounded-2xl px-4 py-3 text-sm",
-                      "bg-white/75 border border-slate-900/10 focus:border-slate-900/20",
-                      "placeholder:text-slate-400"
+                      "bg-white/10 border border-white/15 focus:border-white/25 text-white",
+                      "placeholder:text-white/45"
                     )}
                   />
                 </div>
@@ -739,7 +768,7 @@ export default function Home() {
                     name="category"
                     className={cx(
                       "w-full rounded-2xl px-4 py-3 text-sm",
-                      "bg-white/75 border border-slate-900/10 focus:border-slate-900/20"
+                      "bg-white/10 border border-white/15 focus:border-white/25 text-white"
                     )}
                     defaultValue="trial"
                   >
@@ -763,8 +792,8 @@ export default function Home() {
                     placeholder="例）小学3年生、運動は得意ではありません。まずは入門クラス希望です。曜日は土曜が都合が良いです。"
                     className={cx(
                       "w-full rounded-2xl px-4 py-3 text-sm",
-                      "bg-white/75 border border-slate-900/10 focus:border-slate-900/20",
-                      "placeholder:text-slate-400"
+                      "bg-white/10 border border-white/15 focus:border-white/25 text-white",
+                      "placeholder:text-white/45"
                     )}
                   />
                 </div>
@@ -784,7 +813,7 @@ export default function Home() {
                   </p>
                 </div>
 
-                <p className="min-h-5 text-sm text-slate-900" role="status" aria-live="polite">
+                <p className="min-h-5 text-sm text-white/90" role="status" aria-live="polite">
                   {status}
                 </p>
               </div>
@@ -807,25 +836,25 @@ export default function Home() {
                 </li>
                 <li className="flex items-start justify-between gap-4">
                   <span className="text-muted">営業時間</span>
-                  <span className="text-right text-slate-900">
+                  <span className="text-right text-white/90">
                     平日 15:00–22:00 / 土日 10:00–19:00
                   </span>
                 </li>
               </ul>
 
-              <div className="my-6 h-px w-full bg-slate-900/10" role="presentation" />
+              <div className="my-6 h-px w-full bg-white/12" role="presentation" />
 
               <p className="text-sm text-muted">SNS（任意）</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <a
-                  className="rounded-2xl px-4 py-2 text-sm font-semibold border border-slate-900/10 bg-white/70 hover:bg-white/85 transition-colors"
+                  className="rounded-2xl px-4 py-2 text-sm font-semibold border border-white/15 bg-white/10 hover:bg-white/15 transition-colors"
                   href="#"
                   aria-label="Instagram（サンプル）"
                 >
                   Instagram
                 </a>
                 <a
-                  className="rounded-2xl px-4 py-2 text-sm font-semibold border border-slate-900/10 bg-white/70 hover:bg-white/85 transition-colors"
+                  className="rounded-2xl px-4 py-2 text-sm font-semibold border border-white/15 bg-white/10 hover:bg-white/15 transition-colors"
                   href="#"
                   aria-label="TikTok（サンプル）"
                 >
@@ -860,14 +889,14 @@ export default function Home() {
                   key={href}
                   href={href}
                   onClick={onNavClick}
-                  className="hover:text-slate-950 transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   {label}
                 </a>
               ))}
             </div>
           </div>
-          <div className="mt-6 h-px w-full bg-slate-900/10" />
+          <div className="mt-6 h-px w-full bg-white/12" />
           <div className="mt-5 text-xs text-muted">
             <small>© {year} NEON GROOVE. All rights reserved.</small>
           </div>
@@ -880,7 +909,7 @@ export default function Home() {
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         className={cx(
           "fixed bottom-5 right-5 z-50 grid h-11 w-11 place-items-center rounded-2xl",
-          "border border-slate-900/10 bg-white/70 hover:bg-white/85 transition-all",
+          "border border-white/15 bg-white/10 hover:bg-white/15 transition-all",
           showToTop ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 translate-y-2"
         )}
       >
