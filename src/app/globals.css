@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --bg0: #ffffff;
-  --bg1: #f6fbff;
-  --fg: #0b1020;
-  --muted: rgba(11, 16, 32, 0.68);
-  --card: rgba(255, 255, 255, 0.72);
-  --card2: rgba(255, 255, 255, 0.88);
-  --stroke: rgba(15, 23, 42, 0.10);
-  --stroke2: rgba(15, 23, 42, 0.14);
+  --bg0: #070b1a;
+  --bg1: #0a1b3f;
+  --fg: #f6f8ff;
+  --muted: rgba(246, 248, 255, 0.78);
+  --card: rgba(255, 255, 255, 0.14);
+  --card2: rgba(255, 255, 255, 0.20);
+  --stroke: rgba(255, 255, 255, 0.16);
+  --stroke2: rgba(255, 255, 255, 0.22);
   --pink: #ff4fd8;
   --cyan: #1aa8ff;
   --blue: #4f7cff;
@@ -28,9 +28,13 @@ html {
 
 body {
   background:
-    radial-gradient(900px 600px at 15% 8%, rgba(255, 79, 216, 0.32), transparent 60%),
-    radial-gradient(900px 620px at 82% 14%, rgba(26, 168, 255, 0.26), transparent 58%),
-    radial-gradient(980px 760px at 60% 92%, rgba(79, 124, 255, 0.18), transparent 62%),
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.22), transparent 60%),
+    radial-gradient(1px 1px at 36% 34%, rgba(255, 255, 255, 0.18), transparent 60%),
+    radial-gradient(1px 1px at 76% 22%, rgba(255, 255, 255, 0.16), transparent 60%),
+    radial-gradient(1px 1px at 64% 58%, rgba(255, 255, 255, 0.14), transparent 60%),
+    radial-gradient(900px 620px at 18% 10%, rgba(255, 79, 216, 0.18), transparent 60%),
+    radial-gradient(900px 700px at 82% 14%, rgba(26, 168, 255, 0.18), transparent 58%),
+    radial-gradient(980px 820px at 60% 92%, rgba(79, 124, 255, 0.14), transparent 62%),
     linear-gradient(180deg, var(--bg0), var(--bg1));
   color: var(--fg);
   font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, Segoe UI,
